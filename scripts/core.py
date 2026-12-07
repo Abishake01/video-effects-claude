@@ -158,6 +158,13 @@ def contrast(c):
     return INK if float(luma(c.img[::8, ::8]).mean()) > 0.55 else CREAM
 
 
+def slot(c, w, h):
+    """Where a w x h card goes: above the head if there is room, otherwise along the bottom."""
+    cy = c.fy - c.fw * 1.27 - h / 2
+    if cy - h / 2 >= c.H * 0.02: return clamp(c.fx, w / 2 + 4, c.W - w / 2 - 4), cy
+    return c.W / 2, c.H - h / 2 - c.H * 0.03
+
+
 def star_poly(cx, cy, r, pts=5):
     out = []
     for i in range(pts * 2):
