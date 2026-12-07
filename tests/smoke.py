@@ -29,8 +29,15 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-i', clip,
 
 mids = [p['start'] + 1.3 for p in plan]
 py = sys.executable
-subprocess.run([py, os.path.join(ROOT, 'scripts', 'fx.py'), '--plan', os.path.join(out, 'plan.json'), long, os.path.join(out, 'still.png'),
-                '--still', ','.join(f'{m:.2f}' for m in mids), '--width', '720'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def run(cmd):
+    r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if r.returncode:
+        tail = [l for l in r.stderr.splitlines() if not l.startswith(('INFO', 'WARNING', 'W0', 'I0', '[ WARN'))][-8:]
+        sys.exit('FAIL while rendering:\n' + '\n'.join(tail))
+run([py, os.path.join(ROOT, 'scripts', 'fx.py'), '--plan', os.path.join(out, 'plan.json'), long, os.path.join(out, 'still.png'),
+     '--still', ','.join(f'{m:.2f}' for m in mids), '--width', '720'])
 tiles = []
 for n, m in zip(names, mids):
     p = os.path.join(out, f'still_{m:.2f}.png')
@@ -44,5 +51,5 @@ cv2.imwrite(os.path.join(out, 'sheet.jpg'), sheet)
 print(f'OK: {len(names)} effects rendered -> {os.path.join(out, "sheet.jpg")}')
 if '--video' in sys.argv:
     final = os.path.join(out, 'batch.mp4')
-    subprocess.run([py, os.path.join(ROOT, 'scripts', 'fx.py'), '--plan', os.path.join(out, 'plan.json'), long, final, '--width', '720'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    run([py, os.path.join(ROOT, 'scripts', 'fx.py'), '--plan', os.path.join(out, 'plan.json'), long, final, '--width', '720'])
     print('video ->', final)
