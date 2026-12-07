@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+*_effects.mp4
+*.words.json
+.DS_Store
