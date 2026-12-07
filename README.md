@@ -13,13 +13,16 @@ bash scripts/setup.sh            # needs ffmpeg; creates .venv with Python 3.10+
 .venv/bin/python scripts/fx.py --plan plan.json in.mp4 check.png --still 3.5   # fast check frame
 ```
 
-## Progress: 40 / 108
+## Progress: 50 / 108
 | Batch | Theme | Effects | Status |
 |---|---|---|---|
 | 1 | Camera & Look | `shake` `whip-pan` `rack-focus` `film-grain` `vhs` `light-leak` `glitch-slice` `duotone` `color-pop` `letterbox` | done, smoke-tested |
 | 2 | Text & Typography | `word-slam` `kinetic-words` `lower-third` `typewriter` `outline-word` `marquee` `stacked-words` `highlight-marker` `sticky-note` `glitch-title` | done, smoke-tested |
 | 3 | UI Mockups | `notification-banner` `chat-bubbles` `like-burst` `progress-bar` `search-box` `dynamic-island` `rating-stars` `subscribe-button` `alert-dialog` `audio-player` | done, smoke-tested |
 | 4 | Shapes & Backgrounds | `gradient-backdrop` `retro-grid` `floating-blobs` `halo-ring` `iris-reveal` `ripple-rings` `polka-dots` `sunburst` `memphis-shapes` `aurora` | done, smoke-tested |
+| 5 | Transitions & Cuts | `flash-cut` `zoom-through` `spin-wipe` `slide-push` `circle-wipe` `shutter` `glitch-cut` `pixelate-dissolve` `panel-wipe` `film-burn` | done, smoke-tested |
+
+Transitions (batch 5) cover or transform the frame at the *middle* of their window: put the window around your cut point (about 0.5 to 1 s) and the cut hides at the peak.
 
 ## Adding an effect
 Drop a function in a new `effects/batchNN_*.py` file: `@effect('name', 'description')`, `def fx(c, e): ...`
