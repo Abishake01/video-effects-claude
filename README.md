@@ -2,7 +2,7 @@
 
 Open-source video effects for talking-head videos, driven from Claude Code with `/effects`.
 Effects follow your face and can sit behind your head (person cut-out via MediaPipe, face tracking via YuNet).
-Target: **108 effects**, built 10 at a time. MIT licensed (see `LICENSE`).
+**108 effects**, built in 11 batches of about 10. MIT licensed (see `LICENSE`).
 
 ## Setup
 ```bash
@@ -13,7 +13,7 @@ bash scripts/setup.sh            # needs ffmpeg; creates .venv with Python 3.10+
 .venv/bin/python scripts/fx.py --plan plan.json in.mp4 check.png --still 3.5   # fast check frame
 ```
 
-## Progress: 100 / 108
+## Progress: 108 / 108 (all batches built and smoke-tested)
 | Batch | Theme | Effects | Status |
 |---|---|---|---|
 | 1 | Camera & Look | `shake` `whip-pan` `rack-focus` `film-grain` `vhs` `light-leak` `glitch-slice` `duotone` `color-pop` `letterbox` | done, smoke-tested |
@@ -26,6 +26,7 @@ bash scripts/setup.sh            # needs ffmpeg; creates .venv with Python 3.10+
 | 8 | Data & Infographics | `count-up` `bar-chart` `donut-chart` `line-graph` `percent-ring` `stat-cards` `timeline-steps` `leaderboard` `versus` `growth-arrow` | done, smoke-tested |
 | 9 | Hand-Drawn & Doodles | `doodle-border` `pencil-sketch` `cartoon-ink` `paper-cutout` `scribble-fill` `head-doodles` `chalkboard` `notebook` `line-boil` `comic-halftone` | done, smoke-tested |
 | 10 | Social Platform Moments | `profile-follow` `story-ring` `live-badge` `action-column` `duet-frame` `comment-pile` `hashtag-chips` `double-tap` `poll-sticker` `music-tag` | done, smoke-tested |
+| 11 | Finishing Touches | `film-leader` `rec-overlay` `viewfinder` `timecode-glitch` `vignette-pulse` `beat-zoom` `title-card` `end-screen` | done, smoke-tested |
 
 Data effects (batch 8) take your real numbers: `to` (`"12.4K"`, `"+248%"`), `values` (`"30|55|90"`), `text` (labels with `|`, or `value::label` for cards). They sit above your head when there is room, otherwise along the bottom.
 
