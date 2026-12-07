@@ -148,6 +148,45 @@ def grid(c):
     return _grid[(c.W, c.H)]  # (xx, yy)
 
 
+def above_head(c, h, gap=0.15):
+    """Centre y for an h-tall element sitting just above the hair line, kept on screen."""
+    return max(h / 2 + c.H * 0.03, c.fy - c.fw * (1.15 + gap) - h / 2)
+
+
+def contrast(c):
+    """Dark ink on a bright room, cream on a dark one."""
+    return INK if float(luma(c.img[::8, ::8]).mean()) > 0.55 else CREAM
+
+
+def star_poly(cx, cy, r, pts=5):
+    out = []
+    for i in range(pts * 2):
+        a = -math.pi / 2 + i * math.pi / pts; rr = r if i % 2 == 0 else r * 0.42
+        out.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    return out
+
+
+def heart_img(size, color=(255, 45, 85)):
+    """A heart drawn from the classic parametric curve, supersampled for smooth edges."""
+    from PIL import ImageDraw
+    S = size * 4; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); pts = []
+    for i in range(200):
+        t = i / 200 * 2 * math.pi
+        x = 16 * math.sin(t) ** 3; y = -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))
+        pts.append((S / 2 + x * S / 36, S / 2 + 1 + y * S / 36 + S * 0.02))
+    ImageDraw.Draw(im).polygon(pts, fill=tuple(color) + (255,))
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def cursor_img(size):
+    from PIL import ImageDraw
+    S = size * 4; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    pts = [(0.08, 0.04), (0.08, 0.82), (0.3, 0.62), (0.46, 0.96), (0.6, 0.9), (0.45, 0.58), (0.76, 0.58)]
+    pts = [(x * S, y * S) for x, y in pts]
+    d.polygon(pts, fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=S // 24)
+    return shadowed(im.resize((size, size), Image.LANCZOS), 4, 3, 120)
+
+
 # ---------- tracking ----------
 def guided(I, p, r=8, eps=2e-3):
     box = lambda x: cv2.boxFilter(x, -1, (2 * r + 1, 2 * r + 1))

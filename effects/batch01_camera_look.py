@@ -30,7 +30,7 @@ def fx_shake(c, e):
 
 @effect('whip-pan', 'a fast sideways whip with motion blur', 'whip')
 def fx_whip_pan(c, e):
-    k = math.sin(clamp(c.lt / min(e.d, 0.5)) * math.pi)  # 0 -> 1 -> 0
+    k = math.sin(clamp(c.lt / e.d) * math.pi)  # 0 -> 1 -> 0 across the window (use 0.3 to 0.6 s)
     if k < 0.02: return
     n = int(c.W * 0.14 * k) | 1
     kern = np.zeros((1, n), np.float32); kern[0, :] = 1.0 / n
